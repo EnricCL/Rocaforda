@@ -1,12 +1,17 @@
 [gd_scene format=3 uid="uid://ci3vjnn8tpc7w"]
 
+[ext_resource type="PackedScene" uid="uid://b0pdphtowut5s" path="res://escenes/EnemyMarfanto.tscn" id="1_gi3de"]
 [ext_resource type="PackedScene" uid="uid://ckdb1ilptbexs" path="res://escenes/player.tscn" id="2_j4r6g"]
 [ext_resource type="PackedScene" uid="uid://dbm0s4r20f58r" path="res://escenes/terra.tscn" id="2_xty14"]
 [ext_resource type="PackedScene" uid="uid://vujlyhp3o8lt" path="res://escenes/torxa.tscn" id="3_xty14"]
 [ext_resource type="PackedScene" uid="uid://cstmqlydlo4nd" path="res://escenes/Enemic.tscn" id="4_xty14"]
+[ext_resource type="Script" uid="uid://bkjh6qorsil2t" path="res://escenes/hud.gd" id="6_3tp5o"]
 
 [node name="Nivell1" type="StaticBody2D" unique_id=1270943718]
 position = Vector2(45, 203)
+
+[node name="EnemyMarfanto" parent="." unique_id=1244724953 instance=ExtResource("1_gi3de")]
+position = Vector2(296, -16)
 
 [node name="Player" parent="." unique_id=1462648739 instance=ExtResource("2_j4r6g")]
 position = Vector2(10, 102)
@@ -130,3 +135,14 @@ position = Vector2(485, -179)
 
 [node name="Enemic" parent="." unique_id=1033776100 instance=ExtResource("4_xty14")]
 position = Vector2(553, -146)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1398432305]
+script = ExtResource("6_3tp5o")
+
+[node name="SalutLabel" type="Label" parent="HUD" unique_id=1045570087]
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 93.0
+offset_bottom = 39.0
+theme_override_font_sizes/font_size = 24
+text = "Salut: 3/3"

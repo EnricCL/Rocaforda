@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://cy0sdt41wpapm"]
+
+[ext_resource type="Script" uid="uid://gscfg0krgc0s" path="res://escenes/game_over_screen.gd" id="1_dpjwr"]
+
+[node name="GameOverScreen" type="Control" unique_id=361111407]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_dpjwr")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=403983213]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 600.0
+offset_bottom = 440.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.30907333, 0.06103736, 0.040170647, 1)
+
+[node name="GameOverLabel" type="Label" parent="." unique_id=1734725061]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 274.0
+offset_top = 170.0
+offset_right = 353.0
+offset_bottom = 193.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Joc acabat!"
+
+[node name="TitleButton" type="Button" parent="." unique_id=684992651]
+layout_mode = 0
+offset_left = 280.0
+offset_top = 225.0
+offset_right = 394.0
+offset_bottom = 256.0
+text = "Tornar al títol"

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://csoollddqbqjl"]
+
+[ext_resource type="Script" uid="uid://b2ak6rur0bls1" path="res://trampa_punxes.gd" id="1_uh5yx"]
+[ext_resource type="Texture2D" uid="uid://cfgheube3x8ya" path="res://sprites/trampa_v1.png" id="2_4usea"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nk3si"]
+size = Vector2(46, 37)
+
+[node name="TrampaPunxes" type="Area2D" unique_id=1027844382]
+script = ExtResource("1_uh5yx")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=61801750]
+texture = ExtResource("2_4usea")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=877830660]
+position = Vector2(0, 4.5)
+shape = SubResource("RectangleShape2D_nk3si")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

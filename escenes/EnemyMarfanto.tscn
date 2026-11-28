@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://b0pdphtowut5s"]
+
+[ext_resource type="Script" uid="uid://c33g1xyfbn88m" path="res://escenes/enemy_marfanto.gd" id="1_pvbm6"]
+[ext_resource type="Texture2D" uid="uid://bygi3fb41ev6r" path="res://sprites/Rocaforda_enemy1v2.png" id="2_8c1e1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j0y3r"]
+atlas = ExtResource("2_8c1e1")
+region = Rect2(0, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jdteq"]
+atlas = ExtResource("2_8c1e1")
+region = Rect2(48, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f2gpw"]
+atlas = ExtResource("2_8c1e1")
+region = Rect2(96, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dyfs2"]
+atlas = ExtResource("2_8c1e1")
+region = Rect2(0, 144, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_suc30"]
+atlas = ExtResource("2_8c1e1")
+region = Rect2(48, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4062p"]
+atlas = ExtResource("2_8c1e1")
+region = Rect2(96, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4obt6"]
+atlas = ExtResource("2_8c1e1")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rwmlt"]
+atlas = ExtResource("2_8c1e1")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jbgsk"]
+atlas = ExtResource("2_8c1e1")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8q6qm"]
+atlas = ExtResource("2_8c1e1")
+region = Rect2(0, 48, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nk3si"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j0y3r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jdteq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f2gpw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dyfs2")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_suc30")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4062p")
+}],
+"loop": 0,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4obt6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rwmlt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jbgsk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8q6qm")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7yb50"]
+size = Vector2(18, 34)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3d8ki"]
+size = Vector2(40, 46)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_36kf5"]
+size = Vector2(24, 38)
+
+[node name="EnemyMarfanto" type="CharacterBody2D" unique_id=1244724953]
+script = ExtResource("1_pvbm6")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=725875091]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_nk3si")
+animation = &"walk"
+autoplay = "walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1581402712]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_7yb50")
+
+[node name="FloorRayCast" type="RayCast2D" parent="." unique_id=377464141]
+position = Vector2(12, 22)
+target_position = Vector2(0, 16)
+
+[node name="WallRayCast" type="RayCast2D" parent="." unique_id=1227734014]
+position = Vector2(10, 6)
+target_position = Vector2(10, 0)
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=21405148]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=783970652]
+shape = SubResource("RectangleShape2D_3d8ki")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=2056557942]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=878035866]
+position = Vector2(0, 5)
+shape = SubResource("RectangleShape2D_36kf5")
+
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
